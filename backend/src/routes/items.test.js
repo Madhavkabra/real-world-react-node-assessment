@@ -18,41 +18,65 @@ afterAll(async () => {
 });
 
 describe('GET /api/items', () => {
-  it('should return all items', async () => {
+  it('should return paginated items with metadata', async () => {
     const res = await request(app).get('/api/items');
     
     expect(res.status).toBe(200);
-    expect(Array.isArray(res.body)).toBe(true);
-    expect(res.body.length).toBeGreaterThan(0);
+    expect(res.body).toHaveProperty('items');
+    expect(res.body).toHaveProperty('pagination');
+    expect(Array.isArray(res.body.items)).toBe(true);
+    expect(res.body.items.length).toBeGreaterThan(0);
+  });
+
+  it('should return pagination metadata', async () => {
+    const res = await request(app).get('/api/items');
+    
+    expect(res.status).toBe(200);
+    expect(res.body.pagination).toHaveProperty('page');
+    expect(res.body.pagination).toHaveProperty('limit');
+    expect(res.body.pagination).toHaveProperty('total');
+    expect(res.body.pagination).toHaveProperty('totalPages');
+    expect(res.body.pagination).toHaveProperty('hasNext');
+    expect(res.body.pagination).toHaveProperty('hasPrev');
   });
 
   it('should limit results when limit query param is provided', async () => {
     const res = await request(app).get('/api/items?limit=2');
     
     expect(res.status).toBe(200);
-    expect(res.body.length).toBe(2);
+    expect(res.body.items.length).toBe(2);
+    expect(res.body.pagination.limit).toBe(2);
+  });
+
+  it('should paginate results with page param', async () => {
+    const res = await request(app).get('/api/items?page=1&limit=5');
+    
+    expect(res.status).toBe(200);
+    expect(res.body.items.length).toBeLessThanOrEqual(5);
+    expect(res.body.pagination.page).toBe(1);
   });
 
   it('should filter items by search query', async () => {
     const res = await request(app).get('/api/items?q=laptop');
     
     expect(res.status).toBe(200);
-    expect(res.body.length).toBeGreaterThan(0);
-    expect(res.body[0].name.toLowerCase()).toContain('laptop');
+    expect(res.body.items.length).toBeGreaterThan(0);
+    expect(res.body.items[0].name.toLowerCase()).toContain('laptop');
   });
 
-  it('should return empty array when search query matches nothing', async () => {
+  it('should return empty items array when search query matches nothing', async () => {
     const res = await request(app).get('/api/items?q=nonexistentitem12345');
     
     expect(res.status).toBe(200);
-    expect(res.body).toEqual([]);
+    expect(res.body.items).toEqual([]);
+    expect(res.body.pagination.total).toBe(0);
   });
 
   it('should combine limit and search query', async () => {
     const res = await request(app).get('/api/items?q=e&limit=1');
     
     expect(res.status).toBe(200);
-    expect(res.body.length).toBeLessThanOrEqual(1);
+    expect(res.body.items.length).toBeLessThanOrEqual(1);
   });
 });
 
