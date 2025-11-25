@@ -1,7 +1,90 @@
 [
-  { "id": 1, "name": "Laptop Pro", "category": "Electronics", "price": 2499 },
-  { "id": 2, "name": "Noise Cancelling Headphones", "category": "Electronics", "price": 399 },
-  { "id": 3, "name": "Ultra‑Wide Monitor", "category": "Electronics", "price": 999 },
-  { "id": 4, "name": "Ergonomic Chair", "category": "Furniture", "price": 799 },
-  { "id": 5, "name": "Standing Desk", "category": "Furniture", "price": 1199 }
+  { "id": 1, "name": "Laptop Pro 16", "category": "Electronics", "price": 2499 },
+  { "id": 2, "name": "Laptop Air 14", "category": "Electronics", "price": 1899 },
+  { "id": 3, "name": "Gaming Laptop X7", "category": "Electronics", "price": 2999 },
+  { "id": 4, "name": "Business Laptop Elite", "category": "Electronics", "price": 2299 },
+  { "id": 5, "name": "Student Laptop Lite", "category": "Electronics", "price": 799 },
+
+  { "id": 6, "name": "Noise Cancelling Headphones", "category": "Electronics", "price": 399 },
+  { "id": 7, "name": "Wireless Headphones Max", "category": "Electronics", "price": 499 },
+  { "id": 8, "name": "Gaming Headset Ultra", "category": "Electronics", "price": 249 },
+  { "id": 9, "name": "Bluetooth Earbuds Mini", "category": "Electronics", "price": 129 },
+  { "id": 10, "name": "True Wireless Earbuds Pro", "category": "Electronics", "price": 199 },
+
+  { "id": 11, "name": "4K Ultra-Wide Monitor 34\"", "category": "Electronics", "price": 999 },
+  { "id": 12, "name": "Gaming Monitor 144Hz 27\"", "category": "Electronics", "price": 399 },
+  { "id": 13, "name": "Office Monitor 24\"", "category": "Electronics", "price": 199 },
+  { "id": 14, "name": "5K Retina Monitor 27\"", "category": "Electronics", "price": 1299 },
+  { "id": 15, "name": "Portable Monitor 15\"", "category": "Electronics", "price": 299 },
+
+  { "id": 16, "name": "Mechanical Keyboard RGB", "category": "Electronics", "price": 149 },
+  { "id": 17, "name": "Wireless Keyboard Slim", "category": "Electronics", "price": 199 },
+  { "id": 18, "name": "Bluetooth Keyboard Mini", "category": "Electronics", "price": 129 },
+  { "id": 19, "name": "Ergonomic Keyboard Curve", "category": "Electronics", "price": 179 },
+  { "id": 20, "name": "Gaming Keyboard Ultra", "category": "Electronics", "price": 249 },
+
+  { "id": 21, "name": "Gaming Mouse RGB", "category": "Electronics", "price": 99 },
+  { "id": 22, "name": "Wireless Mouse Pro", "category": "Electronics", "price": 149 },
+  { "id": 23, "name": "Office Mouse Silent", "category": "Electronics", "price": 59 },
+  { "id": 24, "name": "Travel Mouse Compact", "category": "Electronics", "price": 49 },
+  { "id": 25, "name": "Vertical Ergonomic Mouse", "category": "Electronics", "price": 89 },
+
+  { "id": 26, "name": "Smartphone Pro Max", "category": "Electronics", "price": 1399 },
+  { "id": 27, "name": "Smartphone Ultra", "category": "Electronics", "price": 1199 },
+  { "id": 28, "name": "Smartphone Lite", "category": "Electronics", "price": 699 },
+  { "id": 29, "name": "Flagship Android Phone", "category": "Electronics", "price": 999 },
+  { "id": 30, "name": "Budget Android Phone", "category": "Electronics", "price": 299 },
+
+  { "id": 31, "name": "Smartwatch Pro", "category": "Electronics", "price": 499 },
+  { "id": 32, "name": "Smartwatch Active", "category": "Electronics", "price": 299 },
+  { "id": 33, "name": "Fitness Band Ultra", "category": "Electronics", "price": 149 },
+  { "id": 34, "name": "Sports Smartwatch", "category": "Electronics", "price": 349 },
+
+  { "id": 36, "name": "Tablet Pro 12.9\"", "category": "Electronics", "price": 1099 },
+  { "id": 37, "name": "Tablet Mini 8\"", "category": "Electronics", "price": 499 },
+  { "id": 38, "name": "Android Tablet 11\"", "category": "Electronics", "price": 399 },
+  { "id": 39, "name": "Drawing Tablet Pro", "category": "Electronics", "price": 599 },
+  { "id": 40, "name": "Reading Tablet eInk", "category": "Electronics", "price": 199 },
+
+  { "id": 41, "name": "Bluetooth Speaker Portable", "category": "Electronics", "price": 199 },
+  { "id": 42, "name": "Smart Speaker Home", "category": "Electronics", "price": 249 },
+  { "id": 43, "name": "Party Speaker Max", "category": "Electronics", "price": 399 },
+  { "id": 44, "name": "Mini Bluetooth Speaker", "category": "Electronics", "price": 99 },
+  { "id": 45, "name": "Soundbar 2.1", "category": "Electronics", "price": 299 },
+
+  { "id": 46, "name": "Printer Pro", "category": "Electronics", "price": 499 },
+  { "id": 47, "name": "Inkjet Printer Color", "category": "Electronics", "price": 299 },
+  { "id": 48, "name": "Laser Printer Mono", "category": "Electronics", "price": 399 },
+  { "id": 49, "name": "Portable Printer", "category": "Electronics", "price": 199 },
+  { "id": 50, "name": "3D Printer Mini", "category": "Electronics", "price": 899 },
+
+  { "id": 51, "name": "Scanner Pro", "category": "Electronics", "price": 299 },
+  { "id": 52, "name": "Document Scanner", "category": "Electronics", "price": 249 },
+  { "id": 53, "name": "Portable Scanner", "category": "Electronics", "price": 199 },
+  { "id": 54, "name": "Photo Scanner", "category": "Electronics", "price": 349 },
+  { "id": 55, "name": "Barcode Scanner", "category": "Electronics", "price": 149 },
+
+  { "id": 56, "name": "Router Dual Band", "category": "Electronics", "price": 129 },
+  { "id": 57, "name": "WiFi 6 Router Pro", "category": "Electronics", "price": 249 },
+  { "id": 58, "name": "Mesh WiFi System", "category": "Electronics", "price": 399 },
+  { "id": 59, "name": "Portable Travel Router", "category": "Electronics", "price": 89 },
+  { "id": 60, "name": "Gigabit Switch 8-Port", "category": "Electronics", "price": 59 },
+
+  { "id": 61, "name": "Webcam 1080p HD", "category": "Electronics", "price": 149 },
+  { "id": 62, "name": "Webcam 4K Ultra", "category": "Electronics", "price": 249 },
+  { "id": 63, "name": "Streaming Webcam Pro", "category": "Electronics", "price": 329 },
+  { "id": 64, "name": "Conference Camera", "category": "Electronics", "price": 499 },
+  { "id": 65, "name": "Mini USB Webcam", "category": "Electronics", "price": 89 },
+
+  { "id": 66, "name": "Graphics Card RTX 4080", "category": "Electronics", "price": 1599 },
+  { "id": 67, "name": "Graphics Card RTX 4070", "category": "Electronics", "price": 999 },
+  { "id": 68, "name": "Graphics Card GTX 1660", "category": "Electronics", "price": 399 },
+  { "id": 69, "name": "Graphics Card RX 7800", "category": "Electronics", "price": 699 },
+  { "id": 70, "name": "Graphics Card RX 6600", "category": "Electronics", "price": 299 },
+
+  { "id": 71, "name": "SSD NVMe 1TB", "category": "Electronics", "price": 129 },
+  { "id": 72, "name": "SSD NVMe 2TB", "category": "Electronics", "price": 199 },
+  { "id": 73, "name": "SATA SSD 1TB", "category": "Electronics", "price": 99 },
+  { "id": 74, "name": "External SSD 1TB", "category": "Electronics", "price": 149 },
+  { "id": 75, "name": "External HDD 4TB", "category": "Electronics", "price": 149 }
 ]
