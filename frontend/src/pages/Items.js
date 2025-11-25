@@ -115,13 +115,16 @@ function Items() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const loadItems = useCallback((signal, searchQuery, pageNum) => {
     setLoading(true);
+    setError(null);
     fetchItems(signal, { page: pageNum, limit: 10, q: searchQuery })
       .catch(err => {
         if (err.name !== 'AbortError') {
           console.error(err);
+          setError('Unable to load items. Please check your connection and try again.');
         }
       })
       .finally(() => setLoading(false));
@@ -136,6 +139,11 @@ function Items() {
   const handleSearchChange = (e) => {
     setSearch(e.target.value);
     setPage(1);
+  };
+
+  const handleRetry = () => {
+    const controller = new AbortController();
+    loadItems(controller.signal, search, page);
   };
 
   // Render pagination numbers
@@ -233,6 +241,11 @@ function Items() {
         .page-btn-active:hover {
           background: #6366f1 !important;
         }
+        
+        .retry-btn:hover {
+          background: rgba(239, 68, 68, 0.15) !important;
+          border-color: rgba(239, 68, 68, 0.4) !important;
+        }
       `}</style>
       
       <div style={styles.container}>
@@ -291,6 +304,32 @@ function Items() {
               {[...Array(10)].map((_, i) => (
                 <SkeletonRow key={i} style={{ height: 64 }} />
               ))}
+            </div>
+          ) : error ? (
+            // Error state
+            <div style={styles.errorState} role="alert">
+              <svg 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="1.5"
+                style={styles.errorIcon}
+                aria-hidden="true"
+              >
+                <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+              <p style={styles.errorTitle}>Something went wrong</p>
+              <p style={styles.errorSubtitle}>{error}</p>
+              <button 
+                onClick={handleRetry}
+                style={styles.retryButton}
+                className="retry-btn"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: 16, height: 16 }}>
+                  <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                Try Again
+              </button>
             </div>
           ) : items.length === 0 ? (
             <div style={styles.emptyState}>
@@ -497,6 +536,47 @@ const styles = {
     fontSize: 14,
     color: '#6b6b7b',
     margin: 0,
+  },
+  errorState: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '80px 20px',
+    textAlign: 'center',
+  },
+  errorIcon: {
+    width: 64,
+    height: 64,
+    color: '#ef4444',
+    marginBottom: 16,
+  },
+  errorTitle: {
+    fontSize: 18,
+    fontWeight: 500,
+    color: '#f87171',
+    margin: '0 0 8px 0',
+  },
+  errorSubtitle: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    margin: '0 0 20px 0',
+    maxWidth: 300,
+  },
+  retryButton: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+    padding: '10px 20px',
+    fontSize: 14,
+    fontWeight: 500,
+    fontFamily: 'inherit',
+    color: '#f87171',
+    background: 'rgba(239, 68, 68, 0.1)',
+    border: '1px solid rgba(239, 68, 68, 0.25)',
+    borderRadius: 8,
+    cursor: 'pointer',
+    transition: 'all 0.15s ease',
   },
   pagination: {
     display: 'flex',

@@ -1,29 +1,48 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import React, { useEffect, useState, useCallback } from 'react';
+import { useParams, Link } from 'react-router-dom';
 
 function ItemDetail() {
   const { id } = useParams();
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    const controller = new AbortController();
+  const fetchItem = useCallback((signal) => {
+    setLoading(true);
+    setError(null);
     
-    fetch('http://localhost:3001/api/items/' + id, { signal: controller.signal })
-      .then(res => res.ok ? res.json() : Promise.reject(res))
+    fetch('http://localhost:3001/api/items/' + id, { signal })
+      .then(res => {
+        if (!res.ok) {
+          if (res.status === 404) {
+            throw new Error('Item not found. It may have been removed.');
+          }
+          throw new Error('Failed to load item details.');
+        }
+        return res.json();
+      })
       .then(data => {
         setItem(data);
         setLoading(false);
       })
       .catch(err => {
         if (err.name !== 'AbortError') {
-          navigate('/');
+          setError(err.message || 'Unable to load item. Please check your connection and try again.');
+          setLoading(false);
         }
       });
+  }, [id]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchItem(controller.signal);
     return () => controller.abort();
-  }, [id, navigate]);
+  }, [fetchItem]);
+
+  const handleRetry = () => {
+    const controller = new AbortController();
+    fetchItem(controller.signal);
+  };
 
   if (loading) {
     return (
@@ -34,6 +53,50 @@ function ItemDetail() {
             <div style={styles.skeletonLine} />
             <div style={styles.skeletonLine} />
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div style={styles.container}>
+        <style>{`
+          .retry-btn:hover {
+            background: rgba(239, 68, 68, 0.15) !important;
+            border-color: rgba(239, 68, 68, 0.4) !important;
+          }
+        `}</style>
+        <Link to="/" style={styles.backLink}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={styles.backIcon}>
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Back to Items
+        </Link>
+        
+        <div style={styles.errorCard} role="alert">
+          <svg 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            strokeWidth="1.5"
+            style={styles.errorIcon}
+            aria-hidden="true"
+          >
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <p style={styles.errorTitle}>Unable to load item</p>
+          <p style={styles.errorSubtitle}>{error}</p>
+          <button 
+            onClick={handleRetry}
+            style={styles.retryButton}
+            className="retry-btn"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: 16, height: 16 }}>
+              <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Try Again
+          </button>
         </div>
       </div>
     );
@@ -141,6 +204,50 @@ const styles = {
     fontSize: 13,
     color: '#5b5b6b',
     fontFamily: "'JetBrains Mono', 'SF Mono', monospace",
+  },
+  errorCard: {
+    background: 'rgba(255,255,255,0.03)',
+    border: '1px solid rgba(239, 68, 68, 0.2)',
+    borderRadius: 20,
+    padding: '60px 32px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    textAlign: 'center',
+  },
+  errorIcon: {
+    width: 56,
+    height: 56,
+    color: '#ef4444',
+    marginBottom: 16,
+  },
+  errorTitle: {
+    fontSize: 20,
+    fontWeight: 500,
+    color: '#f87171',
+    margin: '0 0 8px 0',
+  },
+  errorSubtitle: {
+    fontSize: 14,
+    color: '#a0a0b0',
+    margin: '0 0 24px 0',
+    maxWidth: 280,
+    lineHeight: 1.5,
+  },
+  retryButton: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+    padding: '10px 20px',
+    fontSize: 14,
+    fontWeight: 500,
+    fontFamily: 'inherit',
+    color: '#f87171',
+    background: 'rgba(239, 68, 68, 0.1)',
+    border: '1px solid rgba(239, 68, 68, 0.25)',
+    borderRadius: 8,
+    cursor: 'pointer',
+    transition: 'all 0.15s ease',
   },
   skeleton: {
     display: 'flex',
