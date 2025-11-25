@@ -214,6 +214,12 @@ function Items() {
           color: #6b6b7b;
         }
         
+        .search-input::-webkit-search-cancel-button,
+        .search-input::-webkit-search-decoration {
+          -webkit-appearance: none;
+          appearance: none;
+        }
+        
         .page-btn:hover:not(:disabled) {
           background: rgba(255,255,255,0.08) !important;
           border-color: rgba(255,255,255,0.15) !important;
