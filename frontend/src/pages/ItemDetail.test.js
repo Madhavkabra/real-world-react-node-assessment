@@ -142,31 +142,51 @@ describe('ItemDetail Component', () => {
       expect(backLink).toHaveAttribute('href', '/');
     });
 
-    it('navigates to home on fetch error', async () => {
+    it('shows error state on fetch error', async () => {
       global.fetch.mockResolvedValueOnce({
         ok: false,
-        status: 404,
+        status: 500,
       });
 
       renderWithRouter('/items/999');
 
       await waitFor(() => {
-        expect(screen.getByText('Home Page')).toBeInTheDocument();
+        expect(screen.getByText('Unable to load item')).toBeInTheDocument();
       });
+
+      expect(screen.getByText('Failed to load item details.')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
     });
 
-    it('navigates to home when item not found', async () => {
+    it('shows not found error when item does not exist', async () => {
       global.fetch.mockResolvedValueOnce({
         ok: false,
         status: 404,
-        json: () => Promise.resolve({ error: 'Not found' }),
       });
 
       renderWithRouter('/items/999');
 
       await waitFor(() => {
-        expect(screen.getByText('Home Page')).toBeInTheDocument();
+        expect(screen.getByText('Unable to load item')).toBeInTheDocument();
       });
+
+      expect(screen.getByText('Item not found. It may have been removed.')).toBeInTheDocument();
+    });
+
+    it('still shows back link on error', async () => {
+      global.fetch.mockResolvedValueOnce({
+        ok: false,
+        status: 404,
+      });
+
+      renderWithRouter('/items/999');
+
+      await waitFor(() => {
+        expect(screen.getByText('Unable to load item')).toBeInTheDocument();
+      });
+
+      const backLink = screen.getByRole('link', { name: /back to items/i });
+      expect(backLink).toHaveAttribute('href', '/');
     });
   });
 
